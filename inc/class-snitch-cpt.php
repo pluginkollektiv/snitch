@@ -614,17 +614,13 @@ class Snitch_CPT {
 			return;
 		}
 
-		/* Thickbox content start */
+		/* Thickbox content */
 		printf(
-			'<div id="snitch-thickbox-%d" class="snitch-hidden"><pre>',
-			esc_attr( $post_id )
+			'<div id="snitch-thickbox-%d" class="snitch-hidden"><pre>%s</pre></div>',
+			esc_attr( $post_id ),
+			/* POST data */
+			esc_html( print_r( $postdata, true ) )
 		);
-
-		/* POST data */
-		print_r( $postdata );
-
-		/* Thickbox content end */
-		echo '</pre></div>';
 
 		/* Thickbox button */
 		echo wp_kses(
