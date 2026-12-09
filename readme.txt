@@ -5,7 +5,7 @@
 * Requires at least: 3.8
 * Tested up to:      7.2
 * Requires PHP:      5.2.4
-* Stable tag:        1.2.1
+* Stable tag:        1.2.2
 * License:           GPLv3 or later
 * License URI:       https://www.gnu.org/licenses/gpl-3.0
 
@@ -96,6 +96,13 @@ Please report security bugs found in the source code of the Snitch plugin throug
 
 
 ## Changelog ##
+
+### 1.2.2 ###
+* Tested up to WordPress 7.2
+* Minor CSS improvements
+* Escape dynamic admin links with `esc_url()`
+* Updated Manual link to the new documentation site
+* Escape post data output in admin forms to prevent HTML and script injection
 
 ### 1.2.1 ###
 * Tested up to WordPress 6.8

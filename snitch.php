@@ -7,7 +7,7 @@
  * Plugin URI:  https://snitch.pluginkollektiv.org/
  * License:     GPLv3 or later
  * License URI: https://www.gnu.org/licenses/gpl-3.0
- * Version:     1.2.1
+ * Version:     1.2.2
  * Text Domain: snitch
  *
  * @package Snitch
@@ -15,7 +15,7 @@
 
 /*
 Copyright (C)  2013-2015 Sergej Müller
-Copyright (C)  2015-2025 Pluginkollektiv
+Copyright (C)  2015-2026 Pluginkollektiv
 
 This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
