@@ -3,12 +3,14 @@
 ## 1.2.2
 * **English**
   * Tested up to WordPress 7.2
+  * Requires at least WordPress 4.7  (as has been the case since v1.2.1)
   * Minor CSS improvements
   * Escape dynamic admin links with `esc_url()` (#63)
   * Updated Manual link to the new documentation site (#60) (#62)
   * Escape post data output in admin forms to prevent HTML and script injection (#67)
 * **Deutsch**
   * Getestet bis WordPress 7.2
+  * Erfordert mindestens WordPress 4.7 (wie bereits seit Version 1.2.1)
   * Kleinere CSS-Verbesserungen
   * Dynamische Admin-Links mit `esc_url()` maskiert (#63)
   * Manual-Link auf die neue Dokumentationsseite aktualisiert (#60) (#62)

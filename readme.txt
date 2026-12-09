@@ -2,7 +2,7 @@
 * Contributors:      pluginkollektiv
 * Donate link:       https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=TD4AMD2D8EMZW
 * Tags:              sniffer, network, monitoring, firewall, GDPR
-* Requires at least: 3.8
+* Requires at least: 4.7
 * Tested up to:      7.2
 * Requires PHP:      5.2.4
 * Stable tag:        1.2.2
@@ -106,6 +106,7 @@ Please report security bugs found in the source code of the Snitch plugin throug
 
 ### 1.2.1 ###
 * Tested up to WordPress 6.8
+* Requires at least WordPress 4.7
 * Minor code-style adjustments
 * Add plural translation to "seconds"
 * Slashes in file paths are no longer removed (output issues on Windows systems)

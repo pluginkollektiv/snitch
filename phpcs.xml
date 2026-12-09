@@ -19,7 +19,7 @@
     <exclude-pattern>vendor/*</exclude-pattern>
 
     <!-- WordPress coding standards -->
-    <config name="minimum_supported_wp_version" value="3.8" />
+    <config name="minimum_supported_wp_version" value="4.7" />
     <rule ref="WordPress">
         <exclude name="Modernize.FunctionCalls.Dirname.FileConstant"/>
         <exclude name="PSR2.Methods.MethodDeclaration.Underscore"/>
