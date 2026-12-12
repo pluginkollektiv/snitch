@@ -290,14 +290,33 @@ class Snitch {
 	 * @change  1.0.3
 	 */
 	public static function uninstall() {
-		/* Unregister CPT */
-		Snitch_CPT::delete_items();
+		if ( is_multisite() ) {
+			$site_ids = get_sites(
+				array(
+					'fields' => 'ids',
+					'number' => 0,
+				)
+			);
 
-		/* Kill options */
+			foreach ( $site_ids as $site_id ) {
+				switch_to_blog( $site_id );
+				self::uninstall_site();
+				restore_current_blog();
+			}
+		} else {
+			self::uninstall_site();
+		}
+
 		delete_site_option( 'snitch' );
+	}
 
-		/* Remove caps */
+	/**
+	 * Remove Snitch data and settings for the current site.
+	 */
+	private static function uninstall_site() {
+		Snitch_CPT::delete_items();
 		self::_handle_caps( 'administrator', 'remove' );
+		wp_clear_scheduled_hook( 'snitch_cleanup' );
 	}
 
 	/**

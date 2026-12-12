@@ -931,29 +931,43 @@ class Snitch_CPT {
 		/* Global */
 		global $wpdb;
 
-		/* Select query (with official offset fix) */
-		$subquery = sprintf(
-			"SELECT * FROM ( SELECT `ID` FROM `$wpdb->posts` WHERE `post_type` = 'snitch' ORDER BY `ID` DESC LIMIT %d, 18446744073709551615 ) as t",
-			$offset
-		);
+		// Keep the offset fixed as older posts move into the deleted batch.
+		while ( true ) {
+			$ids = $wpdb->get_col(
+				$wpdb->prepare(
+					"SELECT ID FROM $wpdb->posts WHERE post_type = 'snitch' ORDER BY ID DESC LIMIT %d, %d",
+					$offset,
+					1000
+				)
+			);
+			if ( $wpdb->last_error ) {
+				return;
+			}
+			if ( ! $ids ) {
+				break;
+			}
 
-		/* Delete postmeta */
-		$wpdb->query(
-			sprintf(
-				"DELETE FROM `$wpdb->postmeta` WHERE `post_id` IN (%s)",
-				// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- allow sub query.
-				$subquery
-			)
-		);
+			$id_list = implode( ',', array_map( 'intval', $ids ) );
+			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Only integer IDs.
+			if ( false === $wpdb->query( "DELETE FROM $wpdb->postmeta WHERE post_id IN ($id_list)" ) ) {
+				return;
+			}
+			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Only integer IDs.
+			if ( false === $wpdb->query( "DELETE FROM $wpdb->posts WHERE ID IN ($id_list)" ) ) {
+				return;
+			}
+		}
 
-		/* Delete posts */
-		$wpdb->query(
-			sprintf(
-				"DELETE FROM `$wpdb->posts` WHERE `ID` IN (%s)",
-				// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- allow sub query.
-				$subquery
-			)
-		);
+		if ( 0 === $offset ) {
+			do {
+				$deleted = $wpdb->query(
+					$wpdb->prepare(
+						"DELETE FROM $wpdb->postmeta WHERE meta_key LIKE %s LIMIT 5000",
+						$wpdb->esc_like( '_snitch_' ) . '%'
+					)
+				);
+			} while ( $deleted > 0 );
+		}
 	}
 
 	/**
