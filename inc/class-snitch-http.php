@@ -80,7 +80,8 @@ class Snitch_HTTP {
 		$line = (int) $backtrace['line'];
 
 		/* Blocked item? */
-		if ( in_array( $host, $blacklist['hosts'] ) || in_array( $file, $blacklist['files'] ) ) {
+		if ( in_array( $host, $blacklist['hosts'] ) || in_array( $file, $blacklist['files'] )
+			|| ( in_array( $url, $options['urls'], true ) && esc_url_raw( $url ) === $url ) ) {
 			return Snitch_CPT::insert_post(
 				(array) apply_filters(
 					'snitch_inspect_request_insert_post',

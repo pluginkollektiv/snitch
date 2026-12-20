@@ -8,7 +8,9 @@ Network monitor for WordPress with connection overview for controlling and regul
 ### Trust, But Verify ###
 *Snitch* monitors and logs the outgoing data stream of your WordPress site. It records every outbound connection from WordPress and provides a log table for administrators.
 
-*Snitch* does not only log connection requests, but enables you to block future requests either by target URL (internet address being called in the background), or by script (file being executed to open up a connection). Once blocked, a  connection will be visually highlighted. Blocked entries can be unblocked with a simple click.
+Use the request log to block an entire domain or the script that made a request. Snitch highlights blocked requests in the log.
+
+To block a single URL before any requests appear, enter it in **Exact URL** above the Snitch log and select **Block URL**. The scheme, host, port, path and query string must match exactly. For example, blocking `https://example.com/api/report` leaves `https://example.com/api/status` and `https://example.com/api/report?page=2` accessible unless another rule applies. Clearing the log keeps your rules. Select **Remove** beside a saved URL to delete its rule.
 
 *Snitch* is a perfect tool to “listen in” on outbound communication. It is also suitable to early recognize any malware and tracking software installed.
 
@@ -21,7 +23,7 @@ Network monitor for WordPress with connection overview for controlling and regul
 * features grouping, sorting, searching
 * visual highlighting of blocked requests
 * show POST variables with a simple click
-* block/unblock connections by domain/file
+* block or unblock connections by exact URL, domain or file
 * monitors communication in back-end and front-end
 * delete all entries by pressing a button
 * free of charge, no advertising

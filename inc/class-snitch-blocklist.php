@@ -21,11 +21,11 @@ class Snitch_Blocklist {
 	 * @change  0.0.1
 	 *
 	 * @param   array  $items  Array mit Einträgen.
-	 * @param   string $type  Typ des Eintrags (hosts|files).
+	 * @param   string $type  Typ des Eintrags (hosts|files|urls).
 	 */
 	public static function block( $items, $type ) {
 		/* Type check */
-		if ( ! in_array( $type, array( 'hosts', 'files' ) ) ) {
+		if ( ! in_array( $type, array( 'hosts', 'files', 'urls' ), true ) ) {
 			return;
 		}
 
@@ -48,11 +48,11 @@ class Snitch_Blocklist {
 	 * @change  0.0.1
 	 *
 	 * @param   array  $items  Array mit Einträgen.
-	 * @param   string $type  Typ des Eintrags (hosts|files).
+	 * @param   string $type  Typ des Eintrags (hosts|files|urls).
 	 */
 	public static function unblock( $items, $type ) {
 		/* Type check */
-		if ( ! in_array( $type, array( 'hosts', 'files' ) ) ) {
+		if ( ! in_array( $type, array( 'hosts', 'files', 'urls' ), true ) ) {
 			return;
 		}
 

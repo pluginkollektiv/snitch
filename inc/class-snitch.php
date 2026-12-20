@@ -177,6 +177,19 @@ class Snitch {
 	}
 
 	/**
+	 * Default rules for new and existing installations.
+	 *
+	 * @return array
+	 */
+	private static function default_options() {
+		return array(
+			'hosts' => array(),
+			'files' => array(),
+			'urls'  => array(),
+		);
+	}
+
+	/**
 	 * Rückgabe der Optionen
 	 *
 	 * @since   0.0.1
@@ -187,7 +200,10 @@ class Snitch {
 	 */
 	public static function get_options( $item = null ) {
 		/* Get options */
-		$options = get_site_option( 'snitch' );
+		$options = wp_parse_args(
+			get_site_option( 'snitch', array() ),
+			self::default_options()
+		);
 
 		return ( empty( $item ) ? $options : @$options[ $item ] );
 	}
@@ -256,10 +272,7 @@ class Snitch {
 		/* Add default options */
 		add_site_option(
 			'snitch',
-			array(
-				'hosts' => array(),
-				'files' => array(),
-			),
+			self::default_options(),
 			'',
 			'no'
 		);
