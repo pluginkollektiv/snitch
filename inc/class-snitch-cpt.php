@@ -98,6 +98,9 @@ class Snitch_CPT {
 		/* Action dropdown */
 		add_filter( 'bulk_actions-edit-snitch', '__return_empty_array' );
 
+		add_action( 'admin_post_snitch_url_rule', array( __CLASS__, 'handle_url_rule' ) );
+		add_action( 'admin_notices', array( __CLASS__, 'url_rules' ) );
+
 		/* Actions above table */
 		add_action( 'restrict_manage_posts', array( __CLASS__, 'actions_above_table' ) );
 
@@ -151,6 +154,73 @@ class Snitch_CPT {
 	 */
 	public static function hide_menu() {
 		unset( $GLOBALS['submenu']['edit.php?post_type=snitch'][10] );
+	}
+
+	/**
+	 * Show URL rules outside the list table form, even when the log is empty.
+	 */
+	public static function url_rules() {
+		if ( ! self::_current_screen( 'edit-snitch' ) || ! current_user_can( 'edit_snitchs' ) ) {
+			return;
+		}
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display feedback only.
+		$status = isset( $_GET['snitch_url_status'] ) && is_string( $_GET['snitch_url_status'] ) ? sanitize_key( wp_unslash( $_GET['snitch_url_status'] ) ) : '';
+		if ( 'invalid' === $status ) {
+			echo '<div class="notice notice-error"><p>' . esc_html__( 'Enter a valid absolute HTTP or HTTPS URL.', 'snitch' ) . '</p></div>';
+		} elseif ( 'blocked' === $status || 'removed' === $status ) {
+			$message = 'blocked' === $status ? __( 'URL blocked.', 'snitch' ) : __( 'URL rule removed.', 'snitch' );
+			echo '<div class="notice notice-success"><p>' . esc_html( $message ) . '</p></div>';
+		}
+		?>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="snitch_url_rule" />
+			<?php wp_nonce_field( 'snitch_url_rule' ); ?>
+			<p>
+				<label for="snitch-url"><?php esc_html_e( 'Exact URL', 'snitch' ); ?></label>
+				<input type="url" class="regular-text" id="snitch-url" name="snitch_url" required />
+				<button type="submit" class="button button-primary"><?php esc_html_e( 'Block URL', 'snitch' ); ?></button>
+			</p>
+			<?php foreach ( self::$options['urls'] as $url ) : ?>
+				<p>
+					<code><?php echo esc_html( $url ); ?></code>
+					<button type="submit" class="button" name="snitch_remove_url" value="<?php echo esc_attr( $url ); ?>" formnovalidate>
+						<?php esc_html_e( 'Remove', 'snitch' ); ?>
+					</button>
+				</p>
+			<?php endforeach; ?>
+		</form>
+		<?php
+	}
+
+	/**
+	 * Add or remove a single exact URL rule.
+	 */
+	public static function handle_url_rule() {
+		if ( ! current_user_can( 'edit_snitchs' ) ) {
+			wp_die( esc_html__( 'You cannot manage Snitch rules.', 'snitch' ) );
+		}
+		check_admin_referer( 'snitch_url_rule' );
+
+		$remove = isset( $_POST['snitch_remove_url'] );
+		$field  = $remove ? 'snitch_remove_url' : 'snitch_url';
+		$status = 'invalid';
+		if ( isset( $_POST[ $field ] ) && is_string( $_POST[ $field ] ) ) {
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Reject URLs changed by sanitization below.
+			$url = trim( wp_unslash( $_POST[ $field ] ) );
+			if ( preg_match( '#^https?://#i', $url ) && filter_var( $url, FILTER_VALIDATE_URL ) && esc_url_raw( $url ) === $url ) {
+				if ( $remove ) {
+					Snitch_Blocklist::unblock( array( $url ), 'urls' );
+					$status = 'removed';
+				} else {
+					Snitch_Blocklist::block( array( $url ), 'urls' );
+					$status = 'blocked';
+				}
+			}
+		}
+
+		wp_safe_redirect( add_query_arg( 'snitch_url_status', $status, admin_url( 'edit.php?post_type=snitch' ) ) );
+		exit;
 	}
 
 	/**

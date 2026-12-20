@@ -1,5 +1,11 @@
 # Snitch changelog
 
+## Unreleased
+* **English**
+  * Block and remove exact URLs from the Snitch screen, even with an empty log (#34)
+* **Deutsch**
+  * Einzelne URLs direkt in der Snitch-Ansicht sperren und wieder freigeben, auch bei leerem Protokoll (#34)
+
 ## 1.2.2
 * **English**
   * Tested up to WordPress 7.2
